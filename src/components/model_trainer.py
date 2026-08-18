@@ -18,7 +18,10 @@ class ModelTrainer:
 
         try:
 
-            train_df = train_df.copy()
+            train_df = train_df.sample(
+                      n=100000,
+                      random_state=42
+            ).copy()
             test_df = test_df.copy()
 
             # Feature Engineering

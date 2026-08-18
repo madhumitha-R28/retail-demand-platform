@@ -1,0 +1,17 @@
+venv
+.git
+__pycache__
+*.pyc
+*.pyo
+.ipynb_checkpoints
+artifacts
+logs
+*.log
+
+notebooks
+database
+docs
+deployment
+models
+api
+README.md

@@ -23,8 +23,15 @@ class ModelPipeline:
 
         try:
 
-            train_df = train_df.copy()
-            test_df = test_df.copy()
+            train_df = train_df.sample(
+                    n=100000,
+                    random_state=42).copy()
+            test_df = test_df.sample(
+                     n=20000,
+                    random_state=42).copy()
+                    
+
+
 
             train_df["year"] = train_df["date"].dt.year
             train_df["day"] = train_df["date"].dt.day
@@ -135,17 +142,17 @@ class ModelPipeline:
 
             mae = mean_absolute_error(y_test, pred)
 
-            print("MAE :", mae)
+            from src.logger.logging import logger
+
+            logger.info(f"MAE: {mae}")
+            print(f"MAE: {mae}")
 
             os.makedirs(self.config.artifacts_dir, exist_ok=True)
 
             joblib.dump(
                 model,
-                os.path.join(
-                    self.config.artifacts_dir,
-                    "forecast_pipeline.pkl"
-                )
-            )
+             self.config.model_path
+               ) 
 
             return model
 

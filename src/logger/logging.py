@@ -1,10 +1,18 @@
-import sys
+import logging
+import os
+from datetime import datetime
 
-from src.exception.exception import CustomException
+LOG_DIR = "logs"
+os.makedirs(LOG_DIR, exist_ok=True)
 
+LOG_FILE = f"{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.log"
 
-try:
-    a = 10 / 0
+LOG_PATH = os.path.join(LOG_DIR, LOG_FILE)
 
-except Exception as e:
-    raise CustomException(e, sys)
+logging.basicConfig(
+    filename=LOG_PATH,
+    format="[ %(asctime)s ] %(levelname)s %(name)s - %(message)s",
+    level=logging.INFO,
+)
+
+logger = logging.getLogger("RetailDemandPlatform")
